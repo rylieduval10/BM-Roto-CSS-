@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Baseball Monster - CSS Guide</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous" />
+    
+    <!-- Baseball Monster CSS -->
+    <link rel="stylesheet" href="bm.light.2025-01-20.01.css" />
+    <link rel="stylesheet" href="bm.mlb.light.2025-01-20.01.css" />
+    
+    <style>
+        body {
+            padding: 2rem;
+        }
+        .demo-section {
+            background: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .demo-label {
+            background: var(--brand-primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        .class-label {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+
+<body style="background: #f1f5f9;">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h1 style="color: var(--brand-primary); font-size: 3rem;">Baseball Monster CSS Guide</h1>
+        <p style="font-size: 1.2rem; color: #64748b;">Simple guide showing what CSS classes to use</p>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="demo-section">
+        <div class="demo-label">NAVBAR</div>
+        <div class="class-label">Use class: .navbar-dark</div>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;nav class="navbar navbar-expand-md navbar-dark bg-dark pb-1 pl-2"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;
+        &lt;img src="logo.png" alt="Logo" /&gt;
+    &lt;/a&gt;
+    &lt;ul class="navbar-nav"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Tools&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;News&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+        </details>
+        
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark pb-1 pl-2" style="margin-top: 1rem;">
+            <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="Logo" style="height: 45px; width: 45px; background: var(--brand-primary); border-radius: 50%;" />
+            </a>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#">Tools</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">News</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="demo-section">
+        <div class="demo-label">PAGE HEADER</div>
+        <div class="class-label">Use class: .page-header</div>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="page-header"&gt;
+    &lt;h1&gt;Baseball Monster 2025
+        &lt;div class="subtitle"&gt;Fantasy Baseball Rankings&lt;/div&gt;
+    &lt;/h1&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="page-header" style="margin-top: 1rem;">
+            <h1>Baseball Monster 2025
+                <div class="subtitle">Fantasy Baseball Rankings</div>
+            </h1>
+        </div>
+    </div>
+
+    <!-- CARD -->
+    <div class="demo-section">
+        <div class="demo-label">CARD / CONTAINER</div>
+        <div class="class-label">Use class: .card-based</div>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="card-based"&gt;
+    &lt;h3&gt;Card Title&lt;/h3&gt;
+    &lt;p&gt;This is a card. Use it to wrap content.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="card-based" style="max-width: 500px; margin-top: 1rem;">
+            <h3>Card Title</h3>
+            <p>This is a card. Use it to wrap content.</p>
+        </div>
+    </div>
+
+    <!-- FILTER BUTTONS -->
+    <div class="demo-section">
+        <div class="demo-label">FILTER BUTTONS</div>
+        <div class="class-label">Use class: .filter-controls</div>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="filter-controls"&gt;
+    &lt;input type='radio' id='opt1' name='demo' checked /&gt;
+    &lt;label for='opt1'&gt;Option 1&lt;/label&gt;
+    
+    &lt;input type='radio' id='opt2' name='demo' /&gt;
+    &lt;label for='opt2'&gt;Option 2&lt;/label&gt;
+    
+    &lt;input id='check' type='checkbox' /&gt;
+    &lt;label for='check'&gt;Checkbox&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="filter-controls" style="max-width: 600px; margin-top: 1rem;">
+            <input type='radio' id='opt1' name='demo' checked />
+            <label for='opt1'>Option 1</label>
+            
+            <input type='radio' id='opt2' name='demo' />
+            <label for='opt2'>Option 2</label>
+            
+            <input id='check' type='checkbox' />
+            <label for='check'>Checkbox</label>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="demo-section">
+        <div class="demo-label">RANKINGS TABLE</div>
+        <div class="class-label">Use class: .rankings-card-based (wrapper)</div>
+        <div class="class-label">Use class: .rankings-table (on table)</div>
+        <div class="class-label">Use class: .value-cell (on green value cells)</div>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="rankings-card-based"&gt;
+    &lt;table class='rankings-table table-sm'&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Rank&lt;/th&gt;
+                &lt;th&gt;Name&lt;/th&gt;
+                &lt;th&gt;Team&lt;/th&gt;
+                &lt;th&gt;Value&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;a href='#'&gt;Aaron Judge&lt;/a&gt;&lt;/td&gt;
+                &lt;td&gt;NYY&lt;/td&gt;
+                &lt;td class='value-cell'&gt;2.34&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="rankings-card-based" style="max-width: 600px; margin-top: 1rem;">
+            <table class='rankings-table table-sm'>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Team</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td><a href='#'>Aaron Judge</a></td>
+                        <td>NYY</td>
+                        <td class='value-cell'>2.34</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td><a href='#'>Shohei Ohtani</a></td>
+                        <td>LAD</td>
+                        <td class='value-cell'>1.76</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td><a href='#'>Juan Soto</a></td>
+                        <td>NYM</td>
+                        <td class='value-cell'>1.67</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="demo-section">
+        <div class="demo-label">FOOTER</div>
+        <div class="class-label">Just use: &lt;footer&gt; tag (no class needed)</div>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;footer&gt;
+    &lt;p&gt;© RotoMonster LLC 2002-2026&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+        </details>
+        
+        <footer style="margin-top: 1rem;">
+            <p>© RotoMonster LLC 2002-2026</p>
+        </footer>
+    </div>
+
+    <!-- SUMMARY -->
+    <div style="background: var(--brand-primary); color: white; padding: 3rem; border-radius: 12px; text-align: center;">
+        <h2 style="margin-bottom: 2rem;">Quick Summary</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: left;">
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Navbar:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.navbar-dark</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Header:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.page-header</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Cards:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.card-based</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Filters:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.filter-controls</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Tables:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.rankings-table</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Footer:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">&lt;footer&gt;</code>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

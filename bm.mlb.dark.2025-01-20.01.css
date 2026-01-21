@@ -1,0 +1,17 @@
+/* 
+ * Baseball Monster - MLB Colors Override
+ * Version: bm.mlb.2025-01-20.01.dark.css
+ * Theme: Dark
+ * 
+ * Usage: Load AFTER bm.2025-01-20.01.dark.css
+ * Example:
+ *   <link rel="stylesheet" href="bm.2025-01-20.01.dark.css" />
+ *   <link rel="stylesheet" href="bm.mlb.2025-01-20.01.dark.css" />
+ */
+
+ :root {
+    --brand-primary: #2d7a3e;        /* Baseball green */
+    --brand-primary-light: #3d9b4f;
+    --brand-primary-dark: #1e5a2d;
+    --brand-accent: #4ade80;         /* Bright green accent */
+}
