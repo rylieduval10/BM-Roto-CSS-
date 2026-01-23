@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <title>Baseball Monster - CSS Guide</title>
+    <title>Baseball Monster - Modern CSS Guide</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     
@@ -42,6 +42,15 @@
             display: inline-block;
             margin: 0.5rem 0;
         }
+        .new-badge {
+            background: #dc2626;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
     </style>
 </head>
 
@@ -50,13 +59,775 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
 
     <div style="text-align: center; margin-bottom: 3rem;">
-        <h1 style="color: var(--brand-primary); font-size: 3rem;">Baseball Monster CSS Guide</h1>
-        <p style="font-size: 1.2rem; color: #64748b;">Simple guide showing what CSS classes to use</p>
+        <h1 style="color: var(--brand-primary); font-size: 3rem;">Baseball Monster - Modern CSS Guide</h1>
+        <p style="font-size: 1.2rem; color: #64748b;">Updated with new modern filter controls</p>
+        <p style="color: #ef4444; font-weight: 600;">Version: 2025-01-22 - Compact Edition</p>
     </div>
+
+    <!-- ========================================
+         MODERN FILTER SYSTEM (NEW)
+         ======================================== -->
+    
+    <!-- MODERN FILTER CONTAINER -->
+    <div class="demo-section">
+        <div class="demo-label">MODERN FILTER CONTAINER <span class="new-badge">NEW</span></div>
+        <div class="class-label">Use class: .modern-filter-container</div>
+        <p style="color: #64748b; margin: 1rem 0;">This is the main wrapper for all your filter controls. Much more compact than the old system.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="modern-filter-container"&gt;
+    &lt;!-- All your filters go here --&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="modern-filter-container" style="margin-top: 1rem;">
+            <p style="margin: 0;">This is what a modern filter container looks like. Compact spacing, rounded corners, subtle shadow.</p>
+        </div>
+    </div>
+
+    <!-- MODERN FILTER SECTION -->
+    <div class="demo-section">
+        <div class="demo-label">FILTER SECTIONS <span class="new-badge">NEW</span></div>
+        <div class="class-label">Use class: .modern-filter-section</div>
+        <div class="class-label">Use class: .modern-filter-section-title (for section titles)</div>
+        <p style="color: #64748b; margin: 1rem 0;">Group related filters together with sections and titles.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="modern-filter-container"&gt;
+    &lt;div class="modern-filter-section"&gt;
+        &lt;div class="modern-filter-section-title"&gt;Value Settings&lt;/div&gt;
+        &lt;!-- Controls go here --&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="modern-filter-section"&gt;
+        &lt;div class="modern-filter-section-title"&gt;Filters&lt;/div&gt;
+        &lt;!-- More controls go here --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="modern-filter-container" style="margin-top: 1rem;">
+            <div class="modern-filter-section">
+                <div class="modern-filter-section-title">Value Settings</div>
+                <p style="margin: 0; font-size: 0.9rem;">This is where your controls go...</p>
+            </div>
+            
+            <div class="modern-filter-section">
+                <div class="modern-filter-section-title">Filters</div>
+                <p style="margin: 0; font-size: 0.9rem;">More controls here...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODERN SELECT DROPDOWNS -->
+    <div class="demo-section">
+        <div class="demo-label">SELECT DROPDOWNS <span class="new-badge">NEW</span></div>
+        <div class="class-label">Use class: .modern-filter-select</div>
+        <p style="color: #64748b; margin: 1rem 0;">Modern styled dropdowns with custom arrow and green color.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="modern-filter-row"&gt;
+    &lt;div class="modern-filter-group"&gt;
+        &lt;select class="modern-filter-select"&gt;
+            &lt;option&gt;MLB 2025&lt;/option&gt;
+            &lt;option&gt;MLB 2024&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="modern-filter-group"&gt;
+        &lt;select class="modern-filter-select"&gt;
+            &lt;option&gt;All Teams&lt;/option&gt;
+            &lt;optgroup label="AMERICAN LEAGUE"&gt;
+                &lt;option&gt;NYY&lt;/option&gt;
+                &lt;option&gt;BOS&lt;/option&gt;
+            &lt;/optgroup&gt;
+        &lt;/select&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="modern-filter-container" style="margin-top: 1rem;">
+            <div class="modern-filter-section">
+                <div class="modern-filter-section-title">Dropdown Examples</div>
+                <div class="modern-filter-row">
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>MLB 2025</option>
+                            <option>MLB 2024</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>Full Season</option>
+                            <option>Half Season</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>All Teams</option>
+                            <optgroup label="AMERICAN LEAGUE">
+                                <option>NYY</option>
+                                <option>BOS</option>
+                                <option>TB</option>
+                            </optgroup>
+                            <optgroup label="NATIONAL LEAGUE">
+                                <option>LAD</option>
+                                <option>NYM</option>
+                                <option>ATL</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODERN BADGES -->
+    <div class="demo-section">
+        <div class="demo-label">FILTER BADGES <span class="new-badge">NEW</span></div>
+        <div class="class-label">Use class: .modern-filter-badges (container)</div>
+        <div class="class-label">Use class: .modern-filter-badge (individual badge)</div>
+        <div class="class-label">Add class: .active (for selected state)</div>
+        <p style="color: #64748b; margin: 1rem 0;">Use for position filters like C, 1B, 2B, SS, OF, etc.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="modern-filter-badges"&gt;
+    &lt;div class="modern-filter-badge active"&gt;All&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;Clear&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;C&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;1B&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;2B&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;3B&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;SS&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;OF&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;SP&lt;/div&gt;
+    &lt;div class="modern-filter-badge"&gt;RP&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// Make badges clickable
+document.querySelectorAll('.modern-filter-badge').forEach(badge => {
+    badge.addEventListener('click', function() {
+        if (this.textContent === 'All') {
+            document.querySelectorAll('.modern-filter-badge').forEach(b => {
+                b.classList.remove('active');
+            });
+            this.classList.add('active');
+        } else if (this.textContent === 'Clear') {
+            document.querySelectorAll('.modern-filter-badge').forEach(b => {
+                b.classList.remove('active');
+            });
+        } else {
+            document.querySelector('.modern-filter-badge').classList.remove('active');
+            this.classList.toggle('active');
+        }
+    });
+});
+&lt;/script&gt;</code></pre>
+        </details>
+        
+        <div class="modern-filter-container" style="margin-top: 1rem;">
+            <div class="modern-filter-section">
+                <div class="modern-filter-section-title">Position Filters</div>
+                <div class="modern-filter-badges">
+                    <div class="modern-filter-badge active" onclick="handleBadgeClick(this, 'All')">All</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, 'Clear')">Clear</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">C</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">1B</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">2B</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">3B</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">SS</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">OF</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">SP</div>
+                    <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">RP</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODERN TOGGLE SWITCHES -->
+    <div class="demo-section">
+        <div class="demo-label">TOGGLE SWITCHES <span class="new-badge">NEW</span></div>
+        <div class="class-label">Use class: .modern-filter-toggle</div>
+        <p style="color: #64748b; margin: 1rem 0;">iOS-style toggle switches for on/off options.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;label class="modern-filter-toggle"&gt;
+    &lt;input type="checkbox" id="myToggle"&gt;
+    &lt;span class="modern-filter-toggle-switch"&gt;&lt;/span&gt;
+    &lt;span class="modern-filter-toggle-label"&gt;Show Stat Filters&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+        </details>
+        
+        <div class="modern-filter-container" style="margin-top: 1rem;">
+            <div class="modern-filter-section">
+                <div class="modern-filter-section-title">Toggle Examples</div>
+                <div class="modern-filter-row">
+                    <label class="modern-filter-toggle">
+                        <input type="checkbox" id="toggle1">
+                        <span class="modern-filter-toggle-switch"></span>
+                        <span class="modern-filter-toggle-label">Show Stat Filters</span>
+                    </label>
+                    
+                    <label class="modern-filter-toggle">
+                        <input type="checkbox" id="toggle2" checked>
+                        <span class="modern-filter-toggle-switch"></span>
+                        <span class="modern-filter-toggle-label">Assume Good Health</span>
+                    </label>
+                    
+                    <label class="modern-filter-toggle">
+                        <input type="checkbox" id="toggle3">
+                        <span class="modern-filter-toggle-switch"></span>
+                        <span class="modern-filter-toggle-label">Add Replacement Games</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODERN BUTTONS -->
+    <div class="demo-section">
+        <div class="demo-label">BUTTONS <span class="new-badge">NEW</span></div>
+        <div class="class-label">Use class: .modern-filter-btn + .modern-filter-btn-primary</div>
+        <div class="class-label">Use class: .modern-filter-btn + .modern-filter-btn-secondary</div>
+        <p style="color: #64748b; margin: 1rem 0;">Action buttons for filtering and exporting.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="modern-filter-buttons"&gt;
+    &lt;button class="modern-filter-btn modern-filter-btn-primary"&gt;
+        Refresh
+    &lt;/button&gt;
+    
+    &lt;button class="modern-filter-btn modern-filter-btn-secondary"&gt;
+        Export to CSV
+    &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="modern-filter-container" style="margin-top: 1rem;">
+            <div class="modern-filter-buttons">
+                <button class="modern-filter-btn modern-filter-btn-primary">Refresh</button>
+                <button class="modern-filter-btn modern-filter-btn-secondary">Export to Excel</button>
+                <button class="modern-filter-btn modern-filter-btn-secondary">Export to CSV</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPLETE EXAMPLE -->
+    <div class="demo-section">
+        <div class="demo-label">COMPLETE FILTER EXAMPLE <span class="new-badge">NEW</span></div>
+        <p style="color: #64748b; margin: 1rem 0;">Here's everything put together - this is what your filter panel should look like.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show Complete HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem; font-size: 0.85rem;"><code>&lt;div class="modern-filter-container"&gt;
+    &lt;div class="modern-filter-section"&gt;
+        &lt;div class="modern-filter-section-title"&gt;Value Settings&lt;/div&gt;
+        &lt;div class="modern-filter-row"&gt;
+            &lt;div class="modern-filter-group"&gt;
+                &lt;select class="modern-filter-select"&gt;
+                    &lt;option&gt;MLB 2025&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div class="modern-filter-group"&gt;
+                &lt;select class="modern-filter-select"&gt;
+                    &lt;option&gt;Full Season&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;button class="modern-filter-btn modern-filter-btn-secondary"&gt;
+                Punt Categories
+            &lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="modern-filter-section"&gt;
+        &lt;div class="modern-filter-section-title"&gt;Filters&lt;/div&gt;
+        &lt;div class="modern-filter-row"&gt;
+            &lt;div class="modern-filter-group"&gt;
+                &lt;select class="modern-filter-select"&gt;
+                    &lt;option&gt;Only Top Players&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div class="modern-filter-badges"&gt;
+                &lt;div class="modern-filter-badge active"&gt;All&lt;/div&gt;
+                &lt;div class="modern-filter-badge"&gt;C&lt;/div&gt;
+                &lt;div class="modern-filter-badge"&gt;1B&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="modern-filter-buttons"&gt;
+        &lt;button class="modern-filter-btn modern-filter-btn-primary"&gt;
+            Refresh
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="modern-filter-container" style="margin-top: 1rem;">
+            <div class="modern-filter-section">
+                <div class="modern-filter-section-title">Value Settings</div>
+                <div class="modern-filter-row">
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>MLB 2025</option>
+                            <option>MLB 2024</option>
+                        </select>
+                    </div>
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>Full Season</option>
+                            <option>Half Season</option>
+                        </select>
+                    </div>
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>Total Value</option>
+                            <option>Per Game Value</option>
+                        </select>
+                    </div>
+                    <button class="modern-filter-btn modern-filter-btn-secondary">Punt Categories</button>
+                </div>
+            </div>
+            
+            <div class="modern-filter-section">
+                <div class="modern-filter-section-title">Filters</div>
+                <div class="modern-filter-row">
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>Only Top Players</option>
+                            <option>All Players</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modern-filter-badges">
+                        <div class="modern-filter-badge active" onclick="handleBadgeClick(this, 'All')">All</div>
+                        <div class="modern-filter-badge" onclick="handleBadgeClick(this, 'Clear')">Clear</div>
+                        <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">C</div>
+                        <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">1B</div>
+                        <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">2B</div>
+                        <div class="modern-filter-badge" onclick="handleBadgeClick(this, '')">OF</div>
+                    </div>
+                    
+                    <div class="modern-filter-group">
+                        <select class="modern-filter-select">
+                            <option>All Teams</option>
+                            <option>NYY</option>
+                            <option>BOS</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modern-filter-buttons">
+                <button class="modern-filter-btn modern-filter-btn-primary">Refresh</button>
+                <button class="modern-filter-btn modern-filter-btn-secondary">Export to CSV</button>
+                <label class="modern-filter-toggle">
+                    <input type="checkbox" id="toggle4">
+                    <span class="modern-filter-toggle-switch"></span>
+                    <span class="modern-filter-toggle-label">Show Stat Filters</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         TABLES
+         ======================================== -->
+
+    <!-- MODERN STATS TABLE -->
+    <div class="demo-section">
+        <div class="demo-label">FULL STATS TABLE (UPDATED)</div>
+        <div class="class-label">Use class: .modern-table-container (wrapper)</div>
+        <div class="class-label">Use class: .modern-stats-table (on table)</div>
+        <div class="class-label">Use class: .value-cell (for green value cells)</div>
+        <div class="class-label">Use class: .adv-cell (for blue advanced stat cells)</div>
+        <p style="color: #64748b; margin: 1rem 0;">Now with compact spacing and full-width display - ALL columns fit on screen! Scroll horizontally if needed.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem; font-size: 0.75rem;"><code>&lt;div class="modern-table-container"&gt;
+    &lt;table class="modern-stats-table"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Own&lt;/th&gt;
+                &lt;th&gt;Round&lt;/th&gt;
+                &lt;th&gt;Rank&lt;/th&gt;
+                &lt;th&gt;TRank&lt;/th&gt;
+                &lt;th&gt;Value&lt;/th&gt;
+                &lt;th&gt;Name&lt;/th&gt;
+                &lt;th&gt;Inj&lt;/th&gt;
+                &lt;th&gt;Team&lt;/th&gt;
+                &lt;th&gt;Pos&lt;/th&gt;
+                &lt;th&gt;g&lt;/th&gt;
+                &lt;th&gt;AB&lt;/th&gt;
+                &lt;th&gt;R&lt;/th&gt;
+                &lt;th&gt;H&lt;/th&gt;
+                &lt;th&gt;RBI&lt;/th&gt;
+                &lt;th&gt;BB&lt;/th&gt;
+                &lt;th&gt;K&lt;/th&gt;
+                &lt;th&gt;BA&lt;/th&gt;
+                &lt;th&gt;HR&lt;/th&gt;
+                &lt;th&gt;SB&lt;/th&gt;
+                &lt;th&gt;HRV&lt;/th&gt;
+                &lt;th&gt;RBIV&lt;/th&gt;
+                &lt;th&gt;SBV&lt;/th&gt;
+                &lt;th&gt;RV&lt;/th&gt;
+                &lt;th&gt;BAV&lt;/th&gt;
+                &lt;th&gt;IP&lt;/th&gt;
+                &lt;th&gt;H&lt;/th&gt;
+                &lt;th&gt;RA&lt;/th&gt;
+                &lt;th&gt;ER&lt;/th&gt;
+                &lt;th&gt;BB&lt;/th&gt;
+                &lt;th&gt;SO&lt;/th&gt;
+                &lt;th&gt;HR&lt;/th&gt;
+                &lt;th&gt;ERA&lt;/th&gt;
+                &lt;th&gt;WHIP&lt;/th&gt;
+                &lt;th&gt;W&lt;/th&gt;
+                &lt;th&gt;SV&lt;/th&gt;
+                &lt;th&gt;WV&lt;/th&gt;
+                &lt;th&gt;SVV&lt;/th&gt;
+                &lt;th&gt;ERAV&lt;/th&gt;
+                &lt;th&gt;WHIPV&lt;/th&gt;
+                &lt;th&gt;SOV&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;1&lt;/td&gt;
+                &lt;td&gt;1&lt;/td&gt;
+                &lt;td&gt;1&lt;/td&gt;
+                &lt;td class="value-cell"&gt;2.34&lt;/td&gt;
+                &lt;td&gt;&lt;a href="#"&gt;Aaron Judge&lt;/a&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;NYY&lt;/td&gt;
+                &lt;td&gt;OF&lt;/td&gt;
+                &lt;td&gt;152&lt;/td&gt;
+                &lt;td&gt;541&lt;/td&gt;
+                &lt;td&gt;137&lt;/td&gt;
+                &lt;td&gt;179&lt;/td&gt;
+                &lt;td&gt;114&lt;/td&gt;
+                &lt;td&gt;160&lt;/td&gt;
+                &lt;td&gt;160&lt;/td&gt;
+                &lt;td&gt;0.331&lt;/td&gt;
+                &lt;td&gt;53&lt;/td&gt;
+                &lt;td&gt;12&lt;/td&gt;
+                &lt;td class="adv-cell"&gt;3.09&lt;/td&gt;
+                &lt;td class="adv-cell"&gt;2.11&lt;/td&gt;
+                &lt;td class="adv-cell"&gt;-0.09&lt;/td&gt;
+                &lt;td class="adv-cell"&gt;3.43&lt;/td&gt;
+                &lt;td class="adv-cell"&gt;3.14&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="modern-table-container" style="margin-top: 1rem;">
+            <table class="modern-stats-table">
+                <thead>
+                    <tr>
+                        <th>Own</th>
+                        <th>Round</th>
+                        <th>Rank</th>
+                        <th>TRank</th>
+                        <th>Value</th>
+                        <th>Name</th>
+                        <th>Inj</th>
+                        <th>Team</th>
+                        <th>Pos</th>
+                        <th>g</th>
+                        <th>AB</th>
+                        <th>R</th>
+                        <th>H</th>
+                        <th>RBI</th>
+                        <th>BB</th>
+                        <th>K</th>
+                        <th>BA</th>
+                        <th>HR</th>
+                        <th>SB</th>
+                        <th>HRV</th>
+                        <th>RBIV</th>
+                        <th>SBV</th>
+                        <th>RV</th>
+                        <th>BAV</th>
+                        <th>IP</th>
+                        <th>H</th>
+                        <th>RA</th>
+                        <th>ER</th>
+                        <th>BB</th>
+                        <th>SO</th>
+                        <th>HR</th>
+                        <th>ERA</th>
+                        <th>WHIP</th>
+                        <th>W</th>
+                        <th>SV</th>
+                        <th>WV</th>
+                        <th>SVV</th>
+                        <th>ERAV</th>
+                        <th>WHIPV</th>
+                        <th>SOV</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td class="value-cell">2.34</td>
+                        <td><a href="#">Aaron Judge</a></td>
+                        <td></td>
+                        <td>NYY</td>
+                        <td>OF</td>
+                        <td>152</td>
+                        <td>541</td>
+                        <td>137</td>
+                        <td>179</td>
+                        <td>114</td>
+                        <td>160</td>
+                        <td>160</td>
+                        <td>0.331</td>
+                        <td>53</td>
+                        <td>12</td>
+                        <td class="adv-cell">3.09</td>
+                        <td class="adv-cell">2.11</td>
+                        <td class="adv-cell">-0.09</td>
+                        <td class="adv-cell">3.43</td>
+                        <td class="adv-cell">3.14</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>2</td>
+                        <td class="value-cell">1.76</td>
+                        <td><a href="#">Shohei (H) Ohtani</a></td>
+                        <td></td>
+                        <td>LAD</td>
+                        <td>DH</td>
+                        <td>146</td>
+                        <td>566</td>
+                        <td>138</td>
+                        <td>160</td>
+                        <td>90</td>
+                        <td>122</td>
+                        <td>170</td>
+                        <td>0.283</td>
+                        <td>51</td>
+                        <td>20</td>
+                        <td class="adv-cell">2.89</td>
+                        <td class="adv-cell">0.85</td>
+                        <td class="adv-cell">0.62</td>
+                        <td class="adv-cell">3.48</td>
+                        <td class="adv-cell">0.96</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>1</td>
+                        <td>5</td>
+                        <td>1</td>
+                        <td class="value-cell">1.47</td>
+                        <td><a href="#">Tarik Skubal</a></td>
+                        <td></td>
+                        <td>DET</td>
+                        <td>RP</td>
+                        <td>31</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>195.3</td>
+                        <td>141</td>
+                        <td>55</td>
+                        <td>48</td>
+                        <td>33</td>
+                        <td>241</td>
+                        <td>18</td>
+                        <td>2.21</td>
+                        <td>0.89</td>
+                        <td>13</td>
+                        <td>0</td>
+                        <td class="adv-cell">1.18</td>
+                        <td class="adv-cell">-0.58</td>
+                        <td class="adv-cell">1.95</td>
+                        <td class="adv-cell">2.48</td>
+                        <td class="adv-cell">2.33</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p style="margin-top: 1rem; padding: 1rem; background: #fef3c7; color: #92400e; border-radius: 8px; font-size: 0.9rem;">
+            <strong>💡 Note:</strong> This table shows how ALL columns fit on screen now with compact spacing. It will scroll horizontally if needed on smaller screens. The key is using <code>.modern-stats-table</code> which has reduced padding (0.25rem vs 0.35rem) and no width constraints.
+        </p>
+    </div>
+
+    <!-- NEXT GAMES FEATURE -->
+    <div class="demo-section">
+        <div class="demo-label">NEXT GAMES TABLE <span class="new-badge">NEW</span></div>
+        <div class="class-label">Use class: .card-based (wrapper)</div>
+        <div class="class-label">Use inline styles for simple table (see code)</div>
+        <p style="color: #64748b; margin: 1rem 0;">Display upcoming games on the main page in a clean table format.</p>
+        
+        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem; font-size: 0.85rem;"><code>&lt;div class="card-based"&gt;
+    &lt;h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;"&gt;
+        Next Games Wednesday 3/25
+    &lt;/h3&gt;
+
+    &lt;table style="width: 100%; font-size: 0.85rem;"&gt;
+        &lt;thead&gt;
+            &lt;tr style="border-bottom: 2px solid #e2e8f0;"&gt;
+                &lt;th style="padding: 0.5rem; text-align: left; font-weight: 600;"&gt;Away&lt;/th&gt;
+                &lt;th style="padding: 0.5rem; text-align: left; font-weight: 600;"&gt;Home&lt;/th&gt;
+                &lt;th style="padding: 0.5rem; text-align: left; font-weight: 600;"&gt;Time&lt;/th&gt;
+                &lt;th style="padding: 0.5rem; text-align: left; font-weight: 600;"&gt;Until&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr style="border-bottom: 1px solid #f1f5f9;"&gt;
+                &lt;td style="padding: 0.5rem;"&gt;NYY&lt;/td&gt;
+                &lt;td style="padding: 0.5rem;"&gt;@SF&lt;/td&gt;
+                &lt;td style="padding: 0.5rem;"&gt;7:05pm&lt;/td&gt;
+                &lt;td style="padding: 0.5rem;"&gt;in 2.5h&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr style="border-bottom: 1px solid #f1f5f9;"&gt;
+                &lt;td style="padding: 0.5rem;"&gt;LAD&lt;/td&gt;
+                &lt;td style="padding: 0.5rem;"&gt;@ARI&lt;/td&gt;
+                &lt;td style="padding: 0.5rem;"&gt;9:10pm&lt;/td&gt;
+                &lt;td style="padding: 0.5rem;"&gt;in 4.7h&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        
+        <div class="card-based" style="max-width: 500px; margin-top: 1rem;">
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                Next Games Wednesday 3/25
+            </h3>
+
+            <table style="width: 100%; font-size: 0.85rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #e2e8f0;">
+                        <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Away</th>
+                        <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Home</th>
+                        <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Time</th>
+                        <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Until</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 0.5rem;">NYY</td>
+                        <td style="padding: 0.5rem;">@SF</td>
+                        <td style="padding: 0.5rem;">7:05pm</td>
+                        <td style="padding: 0.5rem;">in 2.5h</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 0.5rem;">LAD</td>
+                        <td style="padding: 0.5rem;">@ARI</td>
+                        <td style="padding: 0.5rem;">9:10pm</td>
+                        <td style="padding: 0.5rem;">in 4.7h</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 0.5rem;">BOS</td>
+                        <td style="padding: 0.5rem;">@TOR</td>
+                        <td style="padding: 0.5rem;">7:07pm</td>
+                        <td style="padding: 0.5rem;">in 2.6h</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 0.5rem;">CHC</td>
+                        <td style="padding: 0.5rem;">@MIL</td>
+                        <td style="padding: 0.5rem;">8:10pm</td>
+                        <td style="padding: 0.5rem;">in 3.7h</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem;">SD</td>
+                        <td style="padding: 0.5rem;">@COL</td>
+                        <td style="padding: 0.5rem;">8:40pm</td>
+                        <td style="padding: 0.5rem;">in 4.2h</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ========================================
+         LEGACY COMPONENTS (STILL WORK)
+         ======================================== -->
 
     <!-- NAVBAR -->
     <div class="demo-section">
-        <div class="demo-label">NAVBAR</div>
+        <div class="demo-label">NAVBAR (LEGACY)</div>
         <div class="class-label">Use class: .navbar-dark</div>
         
         <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
@@ -67,7 +838,6 @@
     &lt;/a&gt;
     &lt;ul class="navbar-nav"&gt;
         &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Tools&lt;/a&gt;&lt;/li&gt;
-        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;News&lt;/a&gt;&lt;/li&gt;
     &lt;/ul&gt;
 &lt;/nav&gt;</code></pre>
         </details>
@@ -85,17 +855,8 @@
 
     <!-- PAGE HEADER -->
     <div class="demo-section">
-        <div class="demo-label">PAGE HEADER</div>
+        <div class="demo-label">PAGE HEADER (LEGACY)</div>
         <div class="class-label">Use class: .page-header</div>
-        
-        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
-            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
-            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="page-header"&gt;
-    &lt;h1&gt;Baseball Monster 2025
-        &lt;div class="subtitle"&gt;Fantasy Baseball Rankings&lt;/div&gt;
-    &lt;/h1&gt;
-&lt;/div&gt;</code></pre>
-        </details>
         
         <div class="page-header" style="margin-top: 1rem;">
             <h1>Baseball Monster 2025
@@ -104,174 +865,74 @@
         </div>
     </div>
 
-    <!-- CARD -->
-    <div class="demo-section">
-        <div class="demo-label">CARD / CONTAINER</div>
-        <div class="class-label">Use class: .card-based</div>
-        
-        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
-            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
-            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="card-based"&gt;
-    &lt;h3&gt;Card Title&lt;/h3&gt;
-    &lt;p&gt;This is a card. Use it to wrap content.&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-        </details>
-        
-        <div class="card-based" style="max-width: 500px; margin-top: 1rem;">
-            <h3>Card Title</h3>
-            <p>This is a card. Use it to wrap content.</p>
-        </div>
-    </div>
-
-    <!-- FILTER BUTTONS -->
-    <div class="demo-section">
-        <div class="demo-label">FILTER BUTTONS</div>
-        <div class="class-label">Use class: .filter-controls</div>
-        
-        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
-            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
-            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="filter-controls"&gt;
-    &lt;input type='radio' id='opt1' name='demo' checked /&gt;
-    &lt;label for='opt1'&gt;Option 1&lt;/label&gt;
-    
-    &lt;input type='radio' id='opt2' name='demo' /&gt;
-    &lt;label for='opt2'&gt;Option 2&lt;/label&gt;
-    
-    &lt;input id='check' type='checkbox' /&gt;
-    &lt;label for='check'&gt;Checkbox&lt;/label&gt;
-&lt;/div&gt;</code></pre>
-        </details>
-        
-        <div class="filter-controls" style="max-width: 600px; margin-top: 1rem;">
-            <input type='radio' id='opt1' name='demo' checked />
-            <label for='opt1'>Option 1</label>
-            
-            <input type='radio' id='opt2' name='demo' />
-            <label for='opt2'>Option 2</label>
-            
-            <input id='check' type='checkbox' />
-            <label for='check'>Checkbox</label>
-        </div>
-    </div>
-
-    <!-- TABLE -->
-    <div class="demo-section">
-        <div class="demo-label">RANKINGS TABLE</div>
-        <div class="class-label">Use class: .rankings-card-based (wrapper)</div>
-        <div class="class-label">Use class: .rankings-table (on table)</div>
-        <div class="class-label">Use class: .value-cell (on green value cells)</div>
-        
-        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
-            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
-            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;div class="rankings-card-based"&gt;
-    &lt;table class='rankings-table table-sm'&gt;
-        &lt;thead&gt;
-            &lt;tr&gt;
-                &lt;th&gt;Rank&lt;/th&gt;
-                &lt;th&gt;Name&lt;/th&gt;
-                &lt;th&gt;Team&lt;/th&gt;
-                &lt;th&gt;Value&lt;/th&gt;
-            &lt;/tr&gt;
-        &lt;/thead&gt;
-        &lt;tbody&gt;
-            &lt;tr&gt;
-                &lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
-                &lt;td&gt;&lt;a href='#'&gt;Aaron Judge&lt;/a&gt;&lt;/td&gt;
-                &lt;td&gt;NYY&lt;/td&gt;
-                &lt;td class='value-cell'&gt;2.34&lt;/td&gt;
-            &lt;/tr&gt;
-        &lt;/tbody&gt;
-    &lt;/table&gt;
-&lt;/div&gt;</code></pre>
-        </details>
-        
-        <div class="rankings-card-based" style="max-width: 600px; margin-top: 1rem;">
-            <table class='rankings-table table-sm'>
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Name</th>
-                        <th>Team</th>
-                        <th>Value</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>1</strong></td>
-                        <td><a href='#'>Aaron Judge</a></td>
-                        <td>NYY</td>
-                        <td class='value-cell'>2.34</td>
-                    </tr>
-                    <tr>
-                        <td><strong>2</strong></td>
-                        <td><a href='#'>Shohei Ohtani</a></td>
-                        <td>LAD</td>
-                        <td class='value-cell'>1.76</td>
-                    </tr>
-                    <tr>
-                        <td><strong>3</strong></td>
-                        <td><a href='#'>Juan Soto</a></td>
-                        <td>NYM</td>
-                        <td class='value-cell'>1.67</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- FOOTER -->
-    <div class="demo-section">
-        <div class="demo-label">FOOTER</div>
-        <div class="class-label">Just use: &lt;footer&gt; tag (no class needed)</div>
-        
-        <details style="margin: 1rem 0; background: #f8fafc; padding: 1rem; border-radius: 8px;">
-            <summary style="cursor: pointer; font-weight: 600; color: var(--brand-primary);">📋 Show HTML Code</summary>
-            <pre style="background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin-top: 1rem;"><code>&lt;footer&gt;
-    &lt;p&gt;© RotoMonster LLC 2002-2026&lt;/p&gt;
-&lt;/footer&gt;</code></pre>
-        </details>
-        
-        <footer style="margin-top: 1rem;">
-            <p>© RotoMonster LLC 2002-2026</p>
-        </footer>
-    </div>
-
     <!-- SUMMARY -->
     <div style="background: var(--brand-primary); color: white; padding: 3rem; border-radius: 12px; text-align: center;">
-        <h2 style="margin-bottom: 2rem;">Quick Summary</h2>
+        <h2 style="margin-bottom: 2rem;">Quick Class Reference</h2>
         
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: left;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; text-align: left;">
             <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
-                <strong style="font-size: 1.1rem;">Navbar:</strong><br>
-                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.navbar-dark</code>
-            </div>
-            
-            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
-                <strong style="font-size: 1.1rem;">Header:</strong><br>
-                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.page-header</code>
-            </div>
-            
-            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
-                <strong style="font-size: 1.1rem;">Cards:</strong><br>
-                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.card-based</code>
-            </div>
-            
-            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
-                <strong style="font-size: 1.1rem;">Filters:</strong><br>
-                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.filter-controls</code>
+                <strong style="font-size: 1.1rem;">Modern Filters:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.modern-filter-container</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.modern-filter-select</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.modern-filter-badge</code>
             </div>
             
             <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
                 <strong style="font-size: 1.1rem;">Tables:</strong><br>
-                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">.rankings-table</code>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.modern-stats-table</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.value-cell</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.adv-cell</code>
             </div>
             
             <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
-                <strong style="font-size: 1.1rem;">Footer:</strong><br>
-                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block;">&lt;footer&gt;</code>
+                <strong style="font-size: 1.1rem;">Buttons:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.modern-filter-btn-primary</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.modern-filter-btn-secondary</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Toggles:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.modern-filter-toggle</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Games:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.game-time-badge</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.game-matchup</code>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <strong style="font-size: 1.1rem;">Legacy:</strong><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.page-header</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.card-based</code><br>
+                <code style="background: rgba(0,0,0,0.3); padding: 0.25rem 0.5rem; border-radius: 4px; margin-top: 0.5rem; display: inline-block; font-size: 0.85rem;">.navbar-dark</code>
             </div>
         </div>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+            <h3>Load CSS in this order:</h3>
+            <code style="background: rgba(0,0,0,0.3); padding: 0.5rem 1rem; border-radius: 4px; display: inline-block; margin-top: 0.5rem;">
+                &lt;link href="bm_light_2025-01-22_01.css" /&gt;<br>
+                &lt;link href="bm_mlb_light_2025-01-22_01.css" /&gt;
+            </code>
+        </div>
     </div>
+
+    <script>
+        function handleBadgeClick(element, type) {
+            const badges = element.parentElement.querySelectorAll('.modern-filter-badge');
+            
+            if (type === 'All') {
+                badges.forEach(b => b.classList.remove('active'));
+                element.classList.add('active');
+            } else if (type === 'Clear') {
+                badges.forEach(b => b.classList.remove('active'));
+            } else {
+                badges[0].classList.remove('active'); // Remove "All"
+                element.classList.toggle('active');
+            }
+        }
+    </script>
 
 </body>
 </html>
