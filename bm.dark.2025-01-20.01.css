@@ -1,11 +1,18 @@
 /* 
  * Baseball Monster / Basketball Monster - Shared CSS
- * Version: bm.2025-01-20.01.dark.css
- * Theme: Dark
+ * Version: bm.2025-01-22.01.dark.css
+ * Theme: Dark with GLOW EFFECTS
  * Sport: All (colors defined in sport-specific files)
  * Bootstrap: 4.6.1
  * 
  * Usage: Load this file first, then load sport-specific CSS (bm.nba or bm.mlb)
+ * 
+ * CHANGELOG from 2025-01-20.02:
+ * - Fixed table width constraints for full-width display
+ * - Added modern filter control system (.modern-filter-*)
+ * - Reduced table cell padding for better column density
+ * - Added GLOW EFFECTS for brand colors and interactive elements
+ * - Added compact table layout option
  */
 
  :root {
@@ -34,22 +41,22 @@
     --navbar-hover-bg: rgba(255,255,255,0.1);
     
     /* STATUS COLORS - Same across all sports */
-    --status-success: #059669;
-    --status-warning: #d97706;
-    --status-error: #dc2626;
-    --status-info: #2563eb;
+    --status-success: #10b981;
+    --status-warning: #f59e0b;
+    --status-error: #ef4444;
+    --status-info: #3b82f6;
     
     --status-success-bg: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
     --status-warning-bg: linear-gradient(135deg, #422006 0%, #451a03 100%);
     --status-error-bg: linear-gradient(135deg, #450a0a 0%, #3f0a0a 100%);
     --status-info-bg: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
     
-    /* TABLE COLORS */
+    /* TABLE COLORS WITH GLOW */
     --table-header-bg: #1e3a8a;
-    --table-value-bg: rgba(16, 185, 129, 0.15);
-    --table-value-color: #059669;
-    --table-adv-bg: rgba(8, 145, 178, 0.15);
-    --table-adv-color: #0891b2;
+    --table-value-bg: rgba(16, 185, 129, 0.2);
+    --table-value-color: #10b981;
+    --table-adv-bg: rgba(8, 145, 178, 0.2);
+    --table-adv-color: #06b6d4;
 }
 
 /* GLOBAL STYLES */
@@ -71,7 +78,7 @@ body {
 /* NAVBAR STYLES */
 .navbar-dark {
     background: var(--navbar-bg) !important;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4), 0 0 30px rgba(255, 107, 0, 0.15);
     padding: 0.75rem 1.5rem 1.25rem 1.5rem;
     position: relative;
     z-index: 1000;
@@ -91,6 +98,7 @@ body {
 
 .navbar-brand:hover img {
     transform: scale(1.1);
+    filter: drop-shadow(0 0 10px var(--brand-primary));
 }
 
 .navbar-nav > li:first-child {
@@ -110,6 +118,7 @@ body {
 .nav-link:hover {
     background: var(--navbar-hover-bg) !important;
     color: var(--brand-accent) !important;
+    text-shadow: 0 0 8px var(--brand-accent);
 }
 
 .nav-item.active .nav-link {
@@ -120,7 +129,7 @@ body {
 .dropdown-menu {
     background: #1e293b !important;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 20px rgba(0,0,0,0.3);
     border: 1px solid rgba(100, 116, 139, 0.3);
     padding: 0.5rem;
     margin-top: 0.5rem;
@@ -147,6 +156,7 @@ body {
 .dropdown-item:hover {
     background: var(--brand-primary) !important;
     color: white !important;
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
 }
 
 .dropdown-divider {
@@ -174,7 +184,7 @@ body {
 .navbar input.form-control:focus {
     background: rgba(255,255,255,0.15);
     border-color: var(--brand-accent);
-    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.3), 0 0 20px rgba(255, 140, 66, 0.2);
     color: white;
     outline: none;
 }
@@ -188,10 +198,12 @@ body {
     font-size: 0.8rem;
     color: white !important;
     margin-left: 0.5rem;
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
 }
 
 .nav-item.text-light .nav-link:hover {
     background: var(--brand-primary-light);
+    box-shadow: 0 0 20px rgba(255, 107, 0, 0.6);
 }
 
 .navbar-right {
@@ -214,6 +226,7 @@ body {
 .navbar-right .nav-link:hover {
     background: rgba(255,255,255,0.05);
     border-color: rgba(255,255,255,0.3);
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
 }
 
 /* PAGE HEADER */
@@ -224,14 +237,14 @@ body {
     text-align: center;
     border-radius: 0 0 30px 30px;
     margin-bottom: 2rem;
-    box-shadow: 0 20px 40px rgba(255, 107, 0, 0.2);
+    box-shadow: 0 20px 40px rgba(255, 107, 0, 0.3), 0 0 60px rgba(255, 107, 0, 0.2);
 }
 
 .page-header h1 {
     font-size: 3rem;
     font-weight: 800;
     margin-bottom: 0.5rem;
-    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.3);
 }
 
 .page-header .subtitle {
@@ -239,6 +252,365 @@ body {
     opacity: 0.9;
     font-weight: 400;
 }
+
+/* ============================================
+   MODERN FILTER SYSTEM - NEW
+   Use these classes for the modernized filter controls
+   ============================================ */
+
+/* Main container for all filter controls */
+.modern-filter-container {
+    background: var(--color-bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 107, 0, 0.05);
+}
+
+/* Individual filter sections */
+.modern-filter-section {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.modern-filter-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* Section title */
+.modern-filter-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(255, 107, 0, 0.2);
+}
+
+/* Row of filter controls */
+.modern-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Individual filter control group (label + input) */
+.modern-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.modern-filter-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+/* MODERN SELECT STYLING */
+.modern-filter-select {
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0.4rem 2rem 0.4rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 140px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23FF6B00' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 10px;
+}
+
+.modern-filter-select:hover {
+    border-color: var(--brand-primary);
+    background-color: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
+}
+
+.modern-filter-select:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2), 0 0 20px rgba(255, 107, 0, 0.3);
+}
+
+.modern-filter-select option {
+    background: #1e293b;
+    color: var(--color-text-primary);
+    padding: 0.5rem;
+    font-weight: 500;
+}
+
+.modern-filter-select optgroup {
+    font-weight: 700;
+    color: var(--brand-primary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* MODERN TOGGLE/CHECKBOX STYLING */
+.modern-filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.modern-filter-toggle input[type="checkbox"] {
+    display: none;
+}
+
+.modern-filter-toggle-switch {
+    position: relative;
+    width: 2.25rem;
+    height: 1.1rem;
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(100, 116, 139, 0.4);
+    flex-shrink: 0;
+}
+
+.modern-filter-toggle-switch::after {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.75rem;
+    height: 0.75rem;
+    background: #cbd5e1;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.modern-filter-toggle input[type="checkbox"]:checked + .modern-filter-toggle-switch {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.5), inset 0 0 10px rgba(255, 107, 0, 0.3);
+}
+
+.modern-filter-toggle input[type="checkbox"]:checked + .modern-filter-toggle-switch::after {
+    left: 1.25rem;
+    background: white;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.modern-filter-toggle-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+/* MODERN FILTER BADGES (for position filters like C, 1B, 2B) */
+.modern-filter-badges {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.modern-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.85rem;
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 45px;
+}
+
+.modern-filter-badge:hover {
+    border-color: var(--brand-primary);
+    background: rgba(255, 107, 0, 0.1);
+    transform: translateY(-1px);
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
+}
+
+.modern-filter-badge.active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: white;
+    box-shadow: 0 3px 10px rgba(255, 107, 0, 0.4), 0 0 20px rgba(255, 107, 0, 0.4);
+}
+
+/* MODERN BUTTON STYLING */
+.modern-filter-buttons {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.modern-filter-btn {
+    padding: 0.4rem 0.85rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modern-filter-btn-primary {
+    background: var(--brand-primary);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
+}
+
+.modern-filter-btn-primary:hover {
+    background: var(--brand-primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 107, 0, 0.4), 0 0 25px rgba(255, 107, 0, 0.5);
+}
+
+.modern-filter-btn-secondary {
+    background: rgba(30, 41, 59, 0.8);
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+}
+
+.modern-filter-btn-secondary:hover {
+    background: rgba(255, 107, 0, 0.1);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+}
+
+/* ============================================
+   TABLE FIXES - FULL WIDTH, NO CONSTRAINTS
+   ============================================ */
+
+/* Remove any width constraints on table containers */
+.rankings-card-based,
+.table-container,
+.modern-table-container {
+    background: rgba(30, 41, 59, 0.95);
+    border-radius: 8px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    margin-bottom: 1.5rem;
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Ensure tables take full width */
+.rankings-table,
+.modern-stats-table {
+    width: 100%;
+    min-width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto !important;
+}
+
+/* Compact table headers */
+.rankings-table th,
+.modern-stats-table th {
+    background: var(--table-header-bg);
+    color: white;
+    padding: 0.4rem 0.3rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    border: none;
+    white-space: nowrap;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.rankings-table th:first-child,
+.modern-stats-table th:first-child {
+    border-radius: 8px 0 0 0;
+    padding-left: 0.5rem;
+    text-align: left;
+}
+
+.rankings-table th:last-child,
+.modern-stats-table th:last-child {
+    border-radius: 0 8px 0 0;
+    padding-right: 0.5rem;
+}
+
+/* Compact table cells */
+.rankings-table td,
+.modern-stats-table td {
+    padding: 0.25rem 0.3rem;
+    font-size: 0.8rem;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+    text-align: center;
+    color: #e2e8f0;
+}
+
+.rankings-table td:first-child,
+.modern-stats-table td:first-child {
+    padding-left: 0.5rem;
+    text-align: left;
+}
+
+.rankings-table td:last-child,
+.modern-stats-table td:last-child {
+    padding-right: 0.5rem;
+}
+
+.rankings-table tbody tr:hover,
+.modern-stats-table tbody tr:hover {
+    background: rgba(255, 107, 0, 0.05);
+    box-shadow: 0 0 20px rgba(255, 107, 0, 0.1);
+}
+
+.rankings-table a,
+.modern-stats-table a {
+    color: #38bdf8;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.rankings-table a:hover,
+.modern-stats-table a:hover {
+    color: #0ea5e9;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* Value cells highlighting WITH GLOW */
+.value-cell {
+    background: var(--table-value-bg);
+    color: var(--table-value-color);
+    font-weight: 700;
+    box-shadow: inset 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.adv-cell {
+    background: var(--table-adv-bg);
+    color: var(--table-adv-color);
+    font-weight: 600;
+    box-shadow: inset 0 0 10px rgba(8, 145, 178, 0.2);
+}
+
+/* ============================================
+   LEGACY STYLES - KEEP FOR BACKWARDS COMPATIBILITY
+   ============================================ */
 
 /* ANALYSTS BAR */
 .analysts-bar {
@@ -249,7 +621,7 @@ body {
     margin-bottom: 2rem;
     text-align: center;
     border: 1px solid var(--color-border);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .analysts-bar strong {
@@ -260,6 +632,7 @@ body {
 .analyst-name {
     color: #38bdf8;
     font-weight: 600;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
 }
 
 /* CARD STYLES */
@@ -268,7 +641,7 @@ body {
     backdrop-filter: blur(10px);
     border-radius: 20px;
     border: 1px solid var(--color-border);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 0, 0, 0.2);
     padding: 1.5rem;
     margin-bottom: 1.5rem;
     transition: all 0.3s ease;
@@ -276,183 +649,20 @@ body {
 
 .card-based:hover {
     transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 107, 0, 0.15);
 }
 
 .card-based h3,
 .card-based h5 {
     color: #60a5fa;
+    text-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
 }
 
 .card-based a {
     color: #38bdf8;
 }
 
-.cta-card {
-    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
-    color: white;
-    text-align: center;
-    padding: 1.5rem;
-    position: relative;
-    overflow: hidden;
-}
-
-.cta-card::after {
-    content: '🏀';
-    position: absolute;
-    font-size: 6rem;
-    opacity: 0.15;
-    right: -1rem;
-    top: -1rem;
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% { 
-        transform: translateY(0px) rotate(0deg); 
-    }
-    50% { 
-        transform: translateY(-15px) rotate(10deg); 
-    }
-}
-
-.cta-card h5 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 0;
-    position: relative;
-    z-index: 1;
-}
-
-.cta-card a {
-    color: white;
-    text-decoration: none;
-}
-
-.benefit-item {
-    display: flex;
-    align-items: flex-start;
-    padding: 0.75rem;
-    margin-bottom: 0.75rem;
-    background: rgba(8, 145, 178, 0.15);
-    border-left: 4px solid #0891b2;
-    border-radius: 0 8px 8px 0;
-    transition: all 0.2s ease;
-}
-
-.benefit-item:hover {
-    background: rgba(8, 145, 178, 0.25);
-    transform: translateX(4px);
-}
-
-/* PLAYER NEWS */
-.warm-news {
-    border-left: 4px solid #0891b2;
-}
-
-.news-header {
-    color: #60a5fa;
-    font-weight: 600;
-    font-size: 1.3rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(8, 145, 178, 0.3);
-}
-
-.news-card {
-    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-    border-radius: 12px;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border: 1px solid rgba(8, 145, 178, 0.3);
-    position: relative;
-    transition: all 0.2s ease;
-}
-
-.news-card:hover {
-    background: rgba(8, 145, 178, 0.15);
-    border-left-color: #0891b2;
-    transform: translateX(4px);
-}
-
-.status-badge-upper-right {
-    position: absolute;
-    top: 0;
-    right: 0;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0 12px 0 8px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: white;
-}
-
-/* RANKINGS TABLE */
-.rankings-card-based {
-    background: #1e293b;
-    border-radius: 8px 8px 4px 4px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(100, 116, 139, 0.3);
-}
-
-.rankings-table {
-    width: 100%;
-    margin: 0;
-}
-
-.rankings-table th {
-    background: var(--table-header-bg);
-    color: white;
-    padding: 0.75rem 0.5rem;
-    font-weight: 600;
-    font-size: 0.8rem;
-    border: none;
-}
-
-.rankings-table th:first-child {
-    border-radius: 8px 0 0 0;
-}
-
-.rankings-table th:last-child {
-    border-radius: 0 8px 0 0;
-}
-
-.rankings-table td {
-    padding: 0.35rem 0.5rem;
-    font-size: 0.85rem;
-    border-bottom: 1px solid rgba(100, 116, 139, 0.3);
-    color: #e2e8f0;
-}
-
-.rankings-table tbody tr:hover {
-    background: rgba(8, 145, 178, 0.15);
-}
-
-.rankings-table a {
-    color: #38bdf8;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.rankings-table a:hover {
-    color: #0ea5e9;
-}
-
-.value-cell {
-    background: var(--table-value-bg);
-    color: var(--table-value-color);
-    font-weight: 700;
-    border-radius: 4px;
-}
-
-.adv-cell {
-    background: var(--table-adv-bg);
-    color: var(--table-adv-color);
-    font-weight: 600;
-    border-radius: 4px;
-}
-
-/* FILTER CONTROLS */
+/* FILTER CONTROLS (Legacy - keeping for backwards compatibility) */
 .filter-controls {
     display: flex;
     gap: 0.5rem;
@@ -483,14 +693,16 @@ body {
 }
 
 .filter-controls label:hover {
-    border-color: #0891b2;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
 }
 
 .filter-controls input[type="radio"]:checked + label,
 .filter-controls input[type="checkbox"]:checked + label {
-    background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+    background: var(--brand-primary);
     color: white;
     border-color: transparent;
+    box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
 }
 
 /* GAMES */
@@ -508,6 +720,7 @@ body {
     font-weight: 600;
     text-align: center;
     margin: 1rem 0;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
 }
 
 .game-matchup {
@@ -526,8 +739,9 @@ body {
 }
 
 .player-status-item:hover {
-    border-left-color: #0891b2;
+    border-left-color: var(--brand-primary);
     background: rgba(30, 41, 59, 0.9);
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
 }
 
 .status-badge {
@@ -537,6 +751,7 @@ body {
     font-weight: 600;
     font-size: 0.75rem;
     margin-right: 8px;
+    box-shadow: 0 0 10px currentColor;
 }
 
 /* FOOTER */
@@ -549,81 +764,15 @@ footer {
     margin-top: 2rem;
 }
 
-/* TABBED INTERFACE */
-.warm-tabs {
-    padding: 0;
-    overflow: hidden;
-}
-
-.tab-nav {
-    display: flex;
-    border-bottom: 3px solid rgba(8, 145, 178, 0.2);
-    gap: 0.25rem;
-}
-
-.tab-btn {
-    flex: 1;
-    padding: 1rem 0.5rem;
-    background: #1e293b;
-    border: none;
-    color: #94a3b8;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border-radius: 12px 12px 0 0;
-    font-size: 0.9rem;
-}
-
-.tab-btn:hover {
-    background: #334155;
-}
-
-.tab-btn.active {
-    background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-    color: white;
-    transform: translateY(-2px);
-}
-
-.tab-content-area {
-    padding: 2rem;
-    min-height: 450px;
-    background: #1e293b;
-}
-
-.tab-content-item {
-    animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.question-item {
-    background: rgba(8, 145, 178, 0.15);
-    border-left: 4px solid #0891b2;
-    border-radius: 0 8px 8px 0;
-    padding: 1.25rem;
-    margin-bottom: 1rem;
+footer a {
+    color: var(--brand-primary);
+    text-decoration: none;
     transition: all 0.2s ease;
 }
 
-.question-item:hover {
-    background: rgba(8, 145, 178, 0.25);
-    transform: translateX(4px);
-}
-
-.question-item h5 {
-    color: #38bdf8;
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-}
-
-.question-item p {
-    color: #cbd5e1;
-    margin: 0;
-    line-height: 1.6;
+footer a:hover {
+    color: var(--brand-primary-light);
+    text-shadow: 0 0 10px var(--brand-primary);
 }
 
 /* RESPONSIVE ADJUSTMENTS */
@@ -638,5 +787,26 @@ footer {
     
     .card-based {
         padding: 1rem;
+    }
+
+    .modern-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modern-filter-select {
+        width: 100%;
+    }
+
+    .modern-filter-buttons {
+        flex-wrap: wrap;
+    }
+
+    .rankings-table th,
+    .rankings-table td,
+    .modern-stats-table th,
+    .modern-stats-table td {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.2rem;
     }
 }
