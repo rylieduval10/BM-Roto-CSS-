@@ -1,11 +1,17 @@
 /* 
  * Baseball Monster / Basketball Monster - Shared CSS
- * Version: bm.2025-01-20.01.light.css
+ * Version: bm.2025-01-22.01.light.css
  * Theme: Light
  * Sport: All (colors defined in sport-specific files)
  * Bootstrap: 4.6.1
  * 
  * Usage: Load this file first, then load sport-specific CSS (bm.nba or bm.mlb)
+ * 
+ * CHANGELOG from 2025-01-20.02:
+ * - Fixed table width constraints for full-width display
+ * - Added modern filter control system (.modern-filter-*)
+ * - Reduced table cell padding for better column density
+ * - Added compact table layout option
  */
 
  :root {
@@ -238,6 +244,493 @@ body {
     font-weight: 400;
 }
 
+/* ============================================
+   MODERN FILTER SYSTEM - NEW
+   Use these classes for the modernized filter controls
+   ============================================ */
+
+/* Main container for all filter controls */
+.modern-filter-container {
+    background: var(--color-bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Individual filter sections */
+.modern-filter-section {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.modern-filter-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* Section title */
+.modern-filter-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.5rem;
+}
+
+/* Row of filter controls */
+.modern-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Individual filter control group (label + input) */
+.modern-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.modern-filter-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+/* MODERN SELECT STYLING */
+.modern-filter-select {
+    background: white;
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0.4rem 2rem 0.4rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 140px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23FF6B00' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 10px;
+}
+
+.modern-filter-select:hover {
+    border-color: var(--brand-primary);
+    background-color: var(--color-bg-primary);
+}
+
+.modern-filter-select:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+.modern-filter-select option {
+    background: white;
+    color: var(--color-text-primary);
+    padding: 0.5rem;
+    font-weight: 500;
+}
+
+.modern-filter-select optgroup {
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* MODERN TOGGLE/CHECKBOX STYLING */
+.modern-filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.modern-filter-toggle input[type="checkbox"] {
+    display: none;
+}
+
+.modern-filter-toggle-switch {
+    position: relative;
+    width: 2.25rem;
+    height: 1.1rem;
+    background: #cbd5e1;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #94a3b8;
+    flex-shrink: 0;
+}
+
+.modern-filter-toggle-switch::after {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.75rem;
+    height: 0.75rem;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.modern-filter-toggle input[type="checkbox"]:checked + .modern-filter-toggle-switch {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.modern-filter-toggle input[type="checkbox"]:checked + .modern-filter-toggle-switch::after {
+    left: 1.25rem;
+}
+
+.modern-filter-toggle-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+/* MODERN FILTER BADGES (for position filters like G, F, C) */
+.modern-filter-badges {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.modern-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.85rem;
+    background: white;
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 45px;
+}
+
+.modern-filter-badge:hover {
+    border-color: var(--brand-primary);
+    background: var(--color-bg-primary);
+    transform: translateY(-1px);
+}
+
+.modern-filter-badge.active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: white;
+    box-shadow: 0 3px 10px rgba(255, 107, 0, 0.3);
+}
+
+/* MODERN BUTTON STYLING */
+.modern-filter-buttons {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.modern-filter-btn {
+    padding: 0.4rem 0.85rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modern-filter-btn-primary {
+    background: var(--brand-primary);
+    color: white;
+}
+
+.modern-filter-btn-primary:hover {
+    background: var(--brand-primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 107, 0, 0.3);
+}
+
+.modern-filter-btn-secondary {
+    background: white;
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+}
+
+.modern-filter-btn-secondary:hover {
+    background: var(--color-bg-primary);
+    border-color: var(--brand-primary);
+}
+
+/* ============================================
+   TABLE FIXES - FULL WIDTH, NO CONSTRAINTS
+   ============================================ */
+
+/* Remove any width constraints on table containers */
+.rankings-card-based,
+.table-container,
+.modern-table-container {
+    background: white;
+    border-radius: 8px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(100, 116, 139, 0.15);
+    margin-bottom: 1.5rem;
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Ensure tables take full width */
+.rankings-table,
+.modern-stats-table {
+    width: 100%;
+    min-width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto !important;
+}
+
+/* Compact table headers */
+.rankings-table th,
+.modern-stats-table th {
+    background: var(--table-header-bg);
+    color: white;
+    padding: 0.4rem 0.3rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    border: none;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.rankings-table th:first-child,
+.modern-stats-table th:first-child {
+    border-radius: 8px 0 0 0;
+    padding-left: 0.5rem;
+    text-align: left;
+}
+
+.rankings-table th:last-child,
+.modern-stats-table th:last-child {
+    border-radius: 0 8px 0 0;
+    padding-right: 0.5rem;
+}
+
+/* Compact table cells */
+.rankings-table td,
+.modern-stats-table td {
+    padding: 0.25rem 0.3rem;
+    font-size: 0.8rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.rankings-table td:first-child,
+.modern-stats-table td:first-child {
+    padding-left: 0.5rem;
+    text-align: left;
+}
+
+.rankings-table td:last-child,
+.modern-stats-table td:last-child {
+    padding-right: 0.5rem;
+}
+
+.rankings-table tbody tr:hover,
+.modern-stats-table tbody tr:hover {
+    background: rgba(8, 145, 178, 0.03);
+}
+
+.rankings-table a,
+.modern-stats-table a {
+    color: #0891b2;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rankings-table a:hover,
+.modern-stats-table a:hover {
+    color: #0e7490;
+}
+
+/* Value cells highlighting */
+.value-cell {
+    background: var(--table-value-bg);
+    color: var(--table-value-color);
+    font-weight: 700;
+}
+
+.adv-cell {
+    background: var(--table-adv-bg);
+    color: var(--table-adv-color);
+    font-weight: 600;
+}
+
+/* ============================================
+   LEGACY STYLES - KEEP FOR BACKWARDS COMPATIBILITY
+   ============================================ */
+
+/* CONTROL PANEL - LEGACY */
+.control-panel {
+    background: var(--color-bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.control-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.control-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* NATIVE SELECT STYLING - LEGACY */
+select,
+.control-panel select,
+.custom-select select {
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0.65rem 2.5rem 0.65rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    min-width: 180px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FF6B00' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 12px;
+}
+
+select:hover,
+.control-panel select:hover {
+    border-color: var(--brand-primary);
+    background-color: var(--color-bg-secondary);
+}
+
+select:focus,
+.control-panel select:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+}
+
+select option {
+    background: white;
+    color: var(--color-text-primary);
+    padding: 0.5rem;
+}
+
+select::-ms-expand {
+    display: none;
+}
+
+/* BUTTON STYLES - LEGACY */
+.btn-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn {
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+    color: var(--color-text-primary);
+}
+
+.btn:hover {
+    background: var(--color-bg-secondary);
+    border-color: var(--brand-primary);
+    color: var(--color-text-primary);
+}
+
+.btn.active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: white;
+}
+
+.btn-primary {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--brand-primary-light);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: white;
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg-secondary);
+    border-color: var(--brand-primary);
+}
+
 /* ANALYSTS BAR */
 .analysts-bar {
     background: var(--color-bg-card);
@@ -384,72 +877,7 @@ body {
     color: white;
 }
 
-/* RANKINGS TABLE */
-.rankings-card-based {
-    background: white;
-    border-radius: 8px 8px 4px 4px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(100, 116, 139, 0.15);
-}
-
-.rankings-table {
-    width: 100%;
-    margin: 0;
-}
-
-.rankings-table th {
-    background: var(--table-header-bg);
-    color: white;
-    padding: 0.75rem 0.5rem;
-    font-weight: 600;
-    font-size: 0.8rem;
-    border: none;
-}
-
-.rankings-table th:first-child {
-    border-radius: 8px 0 0 0;
-}
-
-.rankings-table th:last-child {
-    border-radius: 0 8px 0 0;
-}
-
-.rankings-table td {
-    padding: 0.35rem 0.5rem;
-    font-size: 0.85rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.rankings-table tbody tr:hover {
-    background: rgba(8, 145, 178, 0.03);
-}
-
-.rankings-table a {
-    color: #0891b2;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.rankings-table a:hover {
-    color: #0e7490;
-}
-
-.value-cell {
-    background: var(--table-value-bg);
-    color: var(--table-value-color);
-    font-weight: 700;
-    border-radius: 4px;
-}
-
-.adv-cell {
-    background: var(--table-adv-bg);
-    color: var(--table-adv-color);
-    font-weight: 600;
-    border-radius: 4px;
-}
-
-/* FILTER CONTROLS */
+/* FILTER CONTROLS (Legacy - keeping for backwards compatibility) */
 .filter-controls {
     display: flex;
     gap: 0.5rem;
@@ -643,5 +1071,29 @@ footer a:hover {
     
     .card-based {
         padding: 1rem;
+    }
+
+    .control-row,
+    .modern-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .custom-select,
+    .modern-filter-select {
+        width: 100%;
+    }
+
+    .btn-group,
+    .modern-filter-buttons {
+        flex-wrap: wrap;
+    }
+
+    .rankings-table th,
+    .rankings-table td,
+    .modern-stats-table th,
+    .modern-stats-table td {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.2rem;
     }
 }
